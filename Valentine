@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        :root {
+            --pink: #ffb7c5;
+            --dark-pink: #ff8fa3;
+            --white: #ffffff;
+            --text-color: #4a4a4a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--pink);
+            font-family: 'Courier New', Courier, monospace; /* Retro IT feel */
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { color: var(--dark-pink); font-size: 1.5rem; }
+        
+        img {
+            max-width: 200px;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn-next { background: var(--dark-pink); color: white; }
+        .btn-no { background: #eee; color: #777; }
+        
+        button:hover { transform: scale(1.1); }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .roma-list {
+            text-align: left;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="hearts-bg"></div>
+
+<div class="container">
+    <div class="slide active" id="slide1">
+        <img src="https://cdn-icons-png.flaticon.com/512/2169/2169862.png" alt="Gift">
+        <h1>You've got a message!</h1>
+        <button class="btn-next" onclick="nextSlide(2)">Open it</button>
+    </div>
+
+    <div class="slide" id="slide2">
+        <img src="https://cdn-icons-png.flaticon.com/512/3510/3510825.png" alt="Love">
+        <h1>Will you be my Valentine?</h1>
+        <div class="btn-group">
+            <button class="btn-next" onclick="nextSlide(3)">YES</button>
+            <button class="btn-no" id="no-btn" onmouseover="moveButton()">NO</button>
+        </div>
+    </div>
+
+    <div class="slide" id="slide3">
+        <img src="https://cdn-icons-png.flaticon.com/512/616/616490.png" alt="Date">
+        <h1>Sorry, but I already have a date...</h1>
+        <button class="btn-next" onclick="nextSlide(4)">Wait, who?</button>
+    </div>
+
+    <div class="slide" id="slide4">
+    <h1>WITH YOU!!! ❤️</h1>
+    <br>
+    <p>Everything feels right…</p>
+    <p>As long as I’m</p>
+    <h2 style="color:#ff8fa3;">WITH YOU!!!</h2>
+    <br>
+    <p>Happy Valentine’s Day 💖</p>
+</div>
+</div>
+
+<script>
+    function nextSlide(slideNumber) {
+        // Hide all slides
+        document.querySelectorAll('.slide').forEach(slide => {
+            slide.classList.remove('active');
+        });
+        // Show the target slide
+        document.getElementById('slide' + slideNumber).classList.add('active');
+    }
+
+    // "No" button dodge logic
+    function moveButton() {
+        const btn = document.getElementById('no-btn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        
+        btn.style.position = 'fixed';
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+
+    // Background decoration
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+        heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+        document.getElementById('hearts-bg').appendChild(heart);
+        
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
